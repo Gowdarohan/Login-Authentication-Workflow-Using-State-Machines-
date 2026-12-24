@@ -1,4 +1,4 @@
-# Login Authentication FSM Simulator
+# Login Authentication Workflow Using State Machines
 
 A login workflow (username, password, OTP, lockout) modelled as a deterministic finite automaton (DFA). Built with HTML, CSS and JavaScript for Theory of Computation (BCS503), Bangalore Institute of Technology.
 
