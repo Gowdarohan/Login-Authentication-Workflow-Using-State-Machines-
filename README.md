@@ -33,7 +33,3 @@ Download or clone the repository and open `index.html` in Chrome or Edge. No ins
 
 ## Limitations
 This is a teaching simulation, **not secure authentication**. Accounts are kept in the browser's local storage, all checks run on the client, and the OTP is shown on screen. Do not enter a real password.
-
-## Team
-- Rohan
-- Add your teammate's name
