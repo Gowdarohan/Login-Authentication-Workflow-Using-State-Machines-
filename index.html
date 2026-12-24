@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Login Authentication DFA</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<nav>
+<div class="brand"><span class="mark">🔐</span><b>Login Authentication FSM Simulator</b><small>Theory of Computation · BCS503</small></div>
+<span class="badge" id="badge"></span>
+<div class="links"><a href="#s-console">Simulator</a><a href="#s-history">Trace &amp; δ table</a><a href="#s-username">DFA lab</a><a href="#s-intro">Theory</a></div>
+<div class="acts"><button onclick="restart()">↺ Reset</button><button onclick="$('help').showModal()">? Help</button></div>
+</nav>
+<main>
+<section id="s-console"><h2>Simulation controls</h2><select id="sc" onchange="$('str').value=this.value;restart()"><option value="u+ p+ o+">Successful login</option><option value="u+ p- p- p+ o+">Success on third try</option><option value="u+ p- p- p-">Account lockout</option><option value="u+ p+ o-">Wrong OTP</option><option value="u- u+ p+ o+ logout">Unknown user, then login and logout</option></select>
+<input id="str" size="28" value="u+ p+ o+"><button onclick="prev()">◀ Previous</button><button class="primary" id="play" onclick="play()">▶ Play</button><button onclick="nextSym()">Next ▶</button>
+<select id="speed"><option value="1500">Slow</option><option value="900" selected>Normal</option><option value="400">Fast</option></select><button onclick="test()">Check string</button><p id="res" class="result"></p></section>
+<section id="s-machine"><h2>State machine visualizer</h2><svg id="dia" viewBox="0 -30 900 660"></svg></section>
+<section id="s-terminal"><h2>MyCampus Portal</h2><div class="app">
+<div id="sms"></div><div id="icon"></div><h3 id="title"></h3><p id="hint"></p>
+<div id="steps"><span>Username</span><span>Password</span><span>OTP</span><span>Home</span></div>
+<div id="form"><input id="a" autocomplete="off"><button class="primary" id="go">Continue</button></div>
+<button id="out" onclick="step('logout')">Log out</button><button id="unlock" onclick="step('reset')">Ask admin to unlock</button>
+<p id="msg"></p><span id="status"></span></div>
+<details open><summary>New here? Create an account</summary><input id="ru" placeholder="New username"><input id="rp" type="password" placeholder="New password (6+ characters)"><button class="primary" id="reg">Register</button><p id="rres" class="result"></p></details></section>
+<section id="s-history"><h2>Transition history <button onclick="csv()">Export CSV</button></h2><table><thead><tr><th>Step<th>Previous state<th>Input<th>Next state<th>Output<th>Time</tr></thead><tbody id="trace"></tbody></table></section>
+<section id="s-table"><h2>Transition table: 11 state-changing transitions</h2><small>The other 45 of the 56 (state, symbol) pairs are self-loops. The latest transition is highlighted.</small><table><thead><tr><th>Current state<th>Input<th>Condition<th>Next state<th>Action</tr></thead><tbody id="tt"></tbody></table></section>
+<section id="s-username"><h2>Username DFA</h2><code>[a-z][a-z0-9_]{2,11}</code><br><input id="nm" value="rohan"><button class="primary" onclick="checkName()">Trace</button><p id="nmres" class="result"></p></section>
+<section id="s-minimal"><h2>Minimality</h2><button class="primary" onclick="showMin()">Run table-filling</button><div id="min" style="max-height:220px;overflow:auto"></div></section>
+<section id="s-tests"><h2>Test cases</h2><button class="primary" onclick="runTests()">Run all test cases</button><div id="tests"></div></section>
+<section id="s-intro"><h2>What is a finite state machine?</h2><p>A finite state machine has a finite set of states and moves between them when it reads an input. It is always in exactly one state. Here, each state is one stage of logging in.</p><div class="note"><b>Finite control and stored data</b><br>Usernames, passwords and the OTP are data handled by JavaScript. A check turns each one into a symbol such as p+ (correct password) or p- (wrong password). The DFA reads only these symbols, so 7 states are enough.</div></section>
+<section id="s-tuple"><h2>Formal 5-tuple: M = (Q, Σ, δ, q0, F)</h2><div class="box"><b>Q (7 states)</b><br>q0, P0, P1, P2, OT, AU, LK</div><div class="box"><b>Σ (8 symbols)</b><br>u+, u-, p+, p-, o+, o-, logout, reset</div><div class="box"><b>δ</b> : Q × Σ → Q</div><div class="box"><b>Start</b> q0 &nbsp; <b>Accepting</b> F = { AU }</div></section>
+<section id="s-understand"><h2>Understand the FSM</h2><div id="info"></div></section>
+<section id="s-outputs"><h2>Moore and Mealy views of the outputs</h2><p>The automaton itself is a DFA: it only accepts or rejects. The messages the app shows can be described in two ways.</p><div class="two"><div class="box"><b>Moore (depends on the state)</b><br>OT → “Ask for OTP”<br>LK → “Account locked”</div><div class="box"><b>Mealy (depends on state and input)</b><br>(P0, p+) → “Send OTP”<br>(P0, p-) → “Count a failed attempt”</div></div></section>
+</main>
+<dialog id="help"><h2>How to use</h2><p>Register a user and sign in at the login terminal, or pick a scenario and press Play or Next. Previous undoes one step (a simulator feature, not a DFA transition). Reset returns to q0.</p><button onclick="$('help').close()">Close</button></dialog>
+<script src="script.js"></script>
+</body>
+</html>
+
